@@ -1,0 +1,49 @@
+import React, { useEffect, useState } from 'react'
+import { ArrowRight, Check } from 'lucide-react'
+import { useApp, DEMO_OTP } from '../store.jsx'
+import { Btn, Field, Header, Img, OtpBoxes, Screen, cx } from '../ui/kit.jsx'
+import { emailOk, phoneOk } from '../lib/fmt.js'
+
+export const Mark = ({ light, size = 30 }) => <span className={cx('head inline-flex items-center gap-2 font-extrabold', light ? 'text-white' : 'text-wine-800')} style={{ fontSize: size }}><svg aria-hidden="true" width={size * 0.8} height={size} viewBox="0 0 24 30"><path d="M4 8.5 12 1l8 7.5V27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="currentColor" /><circle cx="12" cy="9.5" r="2.4" fill={light ? '#541730' : '#fff'} /><path d="M8 17h8M8 21.5h5" stroke={light ? '#541730' : '#fff'} strokeWidth="2" strokeLinecap="round" /></svg>tulia</span>
+export function Splash() {
+  const { reset } = useApp()
+  useEffect(() => { const t = setTimeout(() => reset('onboard'), 2600); return () => clearTimeout(t) }, [])
+  return <button type="button" onClick={() => reset('onboard')} className="relative block h-full w-full overflow-hidden bg-wine-950 text-left text-white" aria-label="Tulia. Continue"><Img n="traveller" className="absolute inset-0 h-full w-full" /><span className="absolute inset-0 bg-gradient-to-t from-wine-950 via-wine-950/35 to-wine-950/10" /><span className="absolute inset-x-6 bottom-14 block"><Mark light size={60} /><span className="mt-3 block text-[19px]">Travel light. We have your bags.</span></span></button>
+}
+const OB = [['bellhop', 'Hand over your bags anywhere', 'Hotel lobby, arrivals hall or your front door. A vetted handler comes to you, day or night.'], ['vault', 'Sealed in front of you', 'Every bag gets its own ID and a numbered tamper-evident seal, then a place in a guarded vault.'], ['handover', 'Back when you want them', 'Ask for delivery in two taps. Bags are only released against your private code.']]
+export function Onboard() {
+  const { reset } = useApp(), [i, set] = useState(0), o = OB[i]
+  return <div className="flex h-full flex-col bg-white"><div className="relative min-h-0 flex-1 overflow-hidden rounded-b-[40px] bg-wine-950"><Img key={o[0]} n={o[0]} className="fade absolute inset-0 h-full w-full" /><div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent p-5 pb-12"><Mark light size={26} /></div></div>
+    <div className="px-6 pb-7 pt-7"><div key={i} className="in min-h-[148px]"><h1 className="text-[30px] font-extrabold">{o[1]}</h1><p className="mt-3 text-[16px] text-mute">{o[2]}</p></div><div className="my-4 flex gap-1">{OB.map((_, k) => <button key={k} type="button" aria-label={'Page ' + (k + 1)} aria-current={k === i} onClick={() => set(k)} className="grid h-11 w-9 place-items-center"><span className={cx('h-2 rounded-full transition-all', k === i ? 'w-7 bg-wine-700' : 'w-2 bg-wine-200')} /></button>)}</div>
+      <Btn className="w-full" onClick={() => (i < 2 ? set(i + 1) : reset(['login', 'register']))}>{i < 2 ? 'Next' : 'Get started'}<ArrowRight size={19} /></Btn><button type="button" onClick={() => reset('login')} className="mt-2 min-h-[44px] w-full font-semibold text-wine-700">Log in</button></div></div>
+}
+const G = () => <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="M20 12h-8M20 12a8 8 0 1 1-2.4-5.7" /></svg>
+function Social() {
+  const { A } = useApp(), [b, s] = useState('')
+  return <><div className="my-5 flex items-center gap-3 text-[14px] text-mute"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div><div className="grid grid-cols-2 gap-3">{['Google', 'Apple'].map((n) => <Btn key={n} v="line" busy={b === n} disabled={!!b} onClick={() => { s(n); setTimeout(() => A.login('c'), 1100) }}>{n === 'Google' && <G />}{n}</Btn>)}</div><p className="mt-3 text-center text-[13px] text-mute">Simulated sign-in, no account is contacted</p></>
+}
+export function Login() {
+  const { go, me, w, A } = useApp(), [id, si] = useState(me.phone), [pw, sp] = useState('karibu2026'), [e, se] = useState({}), [b, sb] = useState(false)
+  const ok = () => { const x = {}; if (!phoneOk(id) && !emailOk(id)) x.id = 'Enter a Kenyan mobile number or an email address'; if (pw.length < 6) x.pw = 'Use at least 6 characters'; se(x); if (Object.keys(x).length) return; sb(true); setTimeout(() => { sb(false); go('otp', { to: id }) }, 800) }
+  return <div className="scroll h-full bg-white"><div className="relative h-52"><Img n="dusk" className="h-full w-full" /><div className="absolute inset-0 bg-gradient-to-t from-wine-950/80 to-transparent" /><div className="absolute bottom-5 left-6"><Mark light size={34} /></div></div><div className="px-6 pb-8 pt-6"><h1 className="text-[28px] font-extrabold">Karibu back</h1><div className="mt-5 space-y-4"><Field label="Mobile number or email" value={id} onChange={(x) => si(x.target.value)} err={e.id} /><Field label="Password" type="password" value={pw} onChange={(x) => sp(x.target.value)} err={e.pw} /></div><button type="button" onClick={() => go('forgot')} className="min-h-[44px] font-semibold text-wine-700">Forgot password?</button><Btn className="mt-1 w-full" busy={b} onClick={ok}>Log in</Btn><Social /><p className="mt-5 text-center text-mute">New to Tulia? <button type="button" onClick={() => go('register')} className="min-h-[44px] px-1 font-semibold text-wine-700">Create account</button></p></div></div>
+}
+export function Register() {
+  const { go } = useApp(), [f, sf] = useState({ name: '', email: '', phone: '+254 ', pw: '' }), [e, se] = useState({}), [b, sb] = useState(false), u = (k) => (x) => sf({ ...f, [k]: x.target.value })
+  const ok = () => { const x = {}; if (f.name.trim().length < 3) x.name = 'Enter your full name'; if (!emailOk(f.email)) x.email = 'Enter a valid email'; if (!phoneOk(f.phone)) x.phone = 'Format: +254 7XX XXX XXX'; if (f.pw.length < 6) x.pw = 'Use at least 6 characters'; se(x); if (Object.keys(x).length) return; sb(true); setTimeout(() => { sb(false); go('otp', { to: f.phone, user: { name: f.name.trim(), email: f.email, phone: f.phone } }) }, 800) }
+  return <Screen top={<Header title="Create your account" />} className="!bg-ground"><div className="space-y-4"><Field label="Full name" value={f.name} onChange={u('name')} err={e.name} placeholder="Zawadi Kimani" autoComplete="off" /><Field label="Email" type="email" value={f.email} onChange={u('email')} err={e.email} placeholder="you@example.com" autoComplete="off" /><Field label="Mobile number" type="tel" value={f.phone} onChange={u('phone')} err={e.phone} hint="We send a code to this number" /><Field label="Password" type="password" value={f.pw} onChange={u('pw')} err={e.pw} autoComplete="new-password" /></div><button type="button" onClick={() => sf({ name: 'Zawadi Kimani', email: 'zawadi.kimani@example.com', phone: '+254 712 480 336', pw: 'karibu2026' })} className="mt-2 min-h-[44px] font-semibold text-wine-700">Fill with demo details</button><Btn className="mt-2 w-full" busy={b} onClick={ok}>Continue</Btn><Social /></Screen>
+}
+export function Otp({ p }) {
+  const { A, reset } = useApp(), [v, sv] = useState(''), [e, se] = useState(''), [b, sb] = useState(false), [t, st] = useState(30)
+  useEffect(() => { if (!t) return; const x = setTimeout(() => st(t - 1), 1000); return () => clearTimeout(x) }, [t])
+  useEffect(() => { if (v.length < 4) return se(''); sb(true); const x = setTimeout(() => { sb(false); if (v === DEMO_OTP) p.reset ? reset(['login', 'newpw']) : A.login('c', p.user); else { se('That code is not right. Try ' + DEMO_OTP + '.'); sv('') } }, 900); return () => clearTimeout(x) }, [v])
+  return <Screen top={<Header title="Enter your code" />}><p className="mb-8 mt-3 text-center text-mute">Sent to <b className="text-ink">{p.to}</b></p><OtpBoxes v={v} set={sv} err={e} /><p role="alert" className="mt-4 min-h-[22px] text-center font-medium text-bad">{e}</p>{b && <p className="text-center text-mute">Checking…</p>}<p className="mx-auto mt-4 w-fit rounded-full bg-wine-100 px-4 py-2 font-semibold text-wine-800">Demo code: {DEMO_OTP}</p><button type="button" disabled={t > 0} onClick={() => st(30)} className="mt-5 min-h-[44px] w-full font-semibold text-wine-700 disabled:text-mute">{t ? `Send again in ${t}s` : 'Send code again'}</button></Screen>
+}
+export function Forgot() {
+  const { go, me } = useApp(), [v, s] = useState(me.phone), [e, se] = useState('')
+  return <Screen top={<Header title="Reset your password" />}><p className="mb-5 text-mute">Enter the number on your account and we will send a code.</p><Field label="Mobile number or email" value={v} onChange={(x) => s(x.target.value)} err={e} /><Btn className="mt-5 w-full" onClick={() => (phoneOk(v) || emailOk(v) ? go('otp', { to: v, reset: true }) : se('Enter a Kenyan mobile number or an email address'))}>Send code</Btn></Screen>
+}
+export function NewPw() {
+  const { reset } = useApp(), [a, sa] = useState(''), [b, sb] = useState(''), [e, se] = useState(''), [ok, so] = useState(false)
+  if (ok) return <div className="flex h-full flex-col items-center justify-center bg-white px-8 text-center"><span className="pop grid h-20 w-20 place-items-center rounded-full bg-okbg text-ok"><Check size={40} /></span><h1 className="mt-6 text-[26px] font-extrabold">Password changed</h1><Btn className="mt-8 w-full" onClick={() => reset('login')}>Log in</Btn></div>
+  return <Screen top={<Header title="Choose a new password" />}><div className="space-y-4"><Field label="New password" type="password" value={a} onChange={(x) => sa(x.target.value)} hint="At least 6 characters" /><Field label="Repeat password" type="password" value={b} onChange={(x) => sb(x.target.value)} err={e} /></div><Btn className="mt-6 w-full" onClick={() => (a.length < 6 ? se('Use at least 6 characters') : a !== b ? se('The passwords do not match') : so(true))}>Save password</Btn></Screen>
+}

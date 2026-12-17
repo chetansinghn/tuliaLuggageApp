@@ -1,0 +1,13 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+.tulia{font-family:"Instrument Sans","Instrument Sans Variable",system-ui,sans-serif;color:#1E161A;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;font-size:15px;line-height:1.45}
+.tulia h1,.tulia h2,.tulia h3,.tulia .head{font-family:"Schibsted Grotesk","Schibsted Grotesk Variable",system-ui,sans-serif;letter-spacing:-.018em;line-height:1.12;text-wrap:balance}
+.tulia .head.tabular-nums,.tulia h1.tabular-nums{font-variant-numeric:normal}
+.tulia .mono{font-family:"DM Mono",ui-monospace,monospace;letter-spacing:-.01em}
+.tulia .scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}.tulia .scroll::-webkit-scrollbar{display:none}
+.tulia .hs{display:flex;overflow-x:auto;scrollbar-width:none}.tulia .hs::-webkit-scrollbar{display:none}
+.tulia button:focus-visible,.tulia input:focus-visible,.tulia textarea:focus-visible,.tulia select:focus-visible,.tulia label:focus-within{outline:2px solid #84294F;outline-offset:2px}
+.tulia .dark button:focus-visible,.tulia .dark input:focus-visible,.tulia .dark textarea:focus-visible{outline-color:#D6F24A}
+.tulia input,.tulia textarea,.tulia select{font-size:16px}
+@keyframes t-in{from{opacity:0;transform:translateX(18px)}}@keyframes t-up{from{transform:translateY(60%);opacity:0}}@keyframes t-fade{from{opacity:0}}@keyframes t-pulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.9);opacity:0}}@keyframes t-scan{0%,100%{top:6%}50%{top:92%}}@keyframes t-drop{from{transform:translateY(-120%);opacity:0}}@keyframes t-pop{from{transform:scale(.7);opacity:0}}
+.in{animation:t-in .28s cubic-bezier(.2,.8,.2,1)}.up{animation:t-up .32s cubic-bezier(.2,.8,.2,1)}.fade{animation:t-fade .25s ease}.pulse{animation:t-pulse 1.8s ease-out infinite}.scanline{animation:t-scan 1.8s ease-in-out infinite}.drop{animation:t-drop .35s cubic-bezier(.2,.8,.2,1)}.pop{animation:t-pop .4s cubic-bezier(.2,1.4,.4,1)}
+@media (prefers-reduced-motion:reduce){.in,.up,.fade,.pulse,.scanline,.drop,.pop,.animate-spin{animation:none!important}}
